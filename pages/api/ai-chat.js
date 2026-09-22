@@ -124,7 +124,7 @@ ${breedingRules}
           Authorization: `Bearer ${API_KEY}`,
         },
         body: JSON.stringify({
-          model: 'qwen3.8-max-0902',
+          model: 'qwen3.7-max',
           input: { messages: [{ role: 'system', content: systemPrompt }, ...messages] },
           parameters: { result_format: 'message' },
         }),
