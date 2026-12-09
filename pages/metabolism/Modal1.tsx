@@ -12,7 +12,7 @@ interface TreatmentModalProps {
 
 const TreatmentModal: React.FC<TreatmentModalProps> = ({ open, onCancel, title }) => {
   const { token: { colorBorder, borderRadiusLG }, } = theme.useToken();
-  const t = useI18n();
+const { t } = useI18n();
   return (
     <Modal
       title={t.title1 + title}

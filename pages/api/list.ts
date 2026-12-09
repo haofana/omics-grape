@@ -59,8 +59,6 @@ export default async function handler(
     // 构建查询条件
     const where = buildWhere(parsedParams);
 
-    // 执行数据库查询（Prisma 语法，适配 germplasm 模型）
-
     // 同时查询列表和总条数
     if (table === 'germplasm') {
       const [list, total] = await Promise.all([

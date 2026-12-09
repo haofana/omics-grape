@@ -1,5 +1,5 @@
 export const locales = {
-  'zh-cn': {
+  'zh': {
     // home
     title: '葡萄种质资源与多组学数据库',
     welcome: '欢迎访问',
@@ -209,18 +209,18 @@ export const locales = {
     qc04: 'QC04',
 
     // ================== 转录组 ==================
-    fruit_development: "果实发育",
-    fruit_aroma: "果实香气",
-    fruit_astringency: "果实涩味",
+    fruitDevelopment: "果实发育",
+    fruitAroma: "果实香气",
+    fruitAstringent: "果实涩味",
     fruit_firmness: "果实硬度",
-    _ga_no: "赤霉素和NO处理",
-    _br: "油菜素内酯处理",
-    sugar_acid_metabolism: "糖酸代谢",
-    _ga_6ba: "赤霉素和6-BA处理",
-    _strigolactone: "独脚金内脂处理",
+    fruitFirmness1: "赤霉素和NO处理",
+    fruitFirmness2: "油菜素内酯处理",
+    fruitMetabolism: "糖酸代谢",
+    fruitShape1: "赤霉素和6-BA处理",
+    fruitShape2: "独脚金内脂处理",
     fruitDevelopment_des: '采集鄞红葡萄幼果期（S1）、膨大Ⅱ期（S2）、转色期（S3）和成熟期（S4），甜蜜蓝宝石葡萄膨大Ⅱ期（T1）、转色期（T2）和成熟期（T3）果实进行转录组测序。',
-    fruit_aroma_des: '对10年生‘寒香蜜’葡萄的硬核期果实，采用外源植物生长调节剂为2.0 μmol L-1独角金内酯（G2）、1.0 μmol/L 独角金内酯抑制剂（T）和清水（CK）进行处理。选择成熟期果实进行转录组测序。',
-    fruit_astringency_des: '选择生长势一致、无明显病虫害的5年生鲜食葡萄‘黑皇’（Black Emperor）植株，于果实硬核后期，分别采用独脚金内酯（GR24）、独脚金内酯合成抑制剂（Tis108）、油菜素内酯（BR）、油菜素内酯合成抑制剂（BRZ）、褪黑素（Mel）浸泡果穗，具体处理浓度见表1。采集成熟期果实选择差异最显著的材料（CK、BR-1和GR-3）进行转录组测序。',
+    fruitAroma_des: '对10年生‘寒香蜜’葡萄的硬核期果实，采用外源植物生长调节剂为2.0 μmol L-1独角金内酯（G2）、1.0 μmol/L 独角金内酯抑制剂（T）和清水（CK）进行处理。选择成熟期果实进行转录组测序。',
+    fruitAstringent_des: '选择生长势一致、无明显病虫害的5年生鲜食葡萄‘黑皇’（Black Emperor）植株，于果实硬核后期，分别采用独脚金内酯（GR24）、独脚金内酯合成抑制剂（Tis108）、油菜素内酯（BR）、油菜素内酯合成抑制剂（BRZ）、褪黑素（Mel）浸泡果穗，具体处理浓度见表1。采集成熟期果实选择差异最显著的材料（CK、BR-1和GR-3）进行转录组测序。',
     fruitFirmness1_des: '对15年生‘鄞红’葡萄的硬核期果实，喷施清水（TK）、2.5 μmol/L SNP、5μmol/L SNP、10μmol/L SNP、20μmol/L SNP、40μmol/L SNP、1.5mmol/L GA3、3mmol/LGA3、6mmol/LGA3、12mmol/LGA3、24mmol/L GA3和 SNP/GA3联合处理（LH）。选择成熟期果实进行转录组测序。',
     fruitFirmness2_des: '对 ‘鄞红’葡萄的硬核期果实，喷施0（CK）、0.2、0.4、0.6和0.8 mg/L 油菜素内酯（BR）以及0.5和1 mg/L油菜素内酯抑制剂（BZR）。选择成熟期果实硬度差异最显著的材料（0.2 mg/L BR和0.5 mg/L BZR的果皮、0.6 mg/L BR和1 mg/L BZR果肉）分别进行转录组测序。\nT0  果肉CK \nT1  果肉0.6 mg/L\nT2  果肉BZR 1 mg/L\nY0  果皮CK\nY1  果皮0.2 mg/L\nY2  果皮BZR0.5 mg/L',
     fruitMetabolism_des: '选取幼果期的‘鄞红’葡萄植株，分别用0、20、50、100和150 mM的蔗糖溶液进行根施处理。每隔12 d根施一次，每隔6 d采集一次样品。选择差异最显著的0和150 mM的转色期果实进行转录组测序。',
@@ -474,14 +474,14 @@ export const locales = {
     traits: "性状",
     length: "长度",
     abbreviation: "缩写对照表",
-    grape_skin_color: '葡萄果皮颜色',
-    grape_flesh_color: "葡萄果肉颜色",
-    grape_skin_hardness: "葡萄果皮硬度",
-    grape_flesh_hardness: "葡萄果肉硬度",
-    grape_skin_cellulose: "葡萄果皮纤维素",
-    grape_flesh_cellulose: "葡萄果肉纤维素",
-    grape_glandular_pubescent_traits: "葡萄腺毛茸毛性状",
-    grape_vegetative_organ_coloration: "葡萄营养器官着色",
+    gwasColorFruit: '葡萄果肉颜色',
+    gwasColorPeel: "葡萄果皮颜色",
+    gwasFirmnessFruit: "葡萄果皮硬度",
+    gwasFirmnessPeer: "葡萄果肉硬度",
+    gwasFiberFruit: "葡萄果皮纤维素",
+    gwasFiberFeer: "葡萄果肉纤维素",
+    gwasFuzz: "葡萄腺毛茸毛性状",
+    gwasOrgan: "葡萄营养器官着色",
 
     "qseqid": "查询序列ID",
     "sseqid": "目标序列ID",
@@ -738,19 +738,19 @@ export const locales = {
 
     // ================== 转录组 ==================
 
-    fruit_development: "Grape Development",
-    fruit_aroma: "Grape Aroma",
-    fruit_astringency: "Grape Astringency",
+    fruitDevelopment: "Grape Development",
+    fruitAroma: "Grape Aroma",
+    fruitAstringent: "Grape Astringency",
     fruit_firmness: "Grape Firmness",
-    _ga_no: "GA & NO Treatments",
-    _br: "Brassinosteroid Treatment",
-    sugar_acid_metabolism: "Grape Sugar-Acid Metabolism",
-    _ga_6ba: "GA & 6-BA Treatments",
-    _strigolactone: 'Strigolactone Treatment',
+    fruitFirmness1: "GA & NO Treatments",
+    fruitFirmness2: "Brassinosteroid Treatment",
+    fruitMetabolism: "Grape Sugar-Acid Metabolism",
+    fruitShape1: "GA & 6-BA Treatments",
+    fruitShape2: 'Strigolactone Treatment',
 
     fruitDevelopment_des: 'Fruits were collected for transcriptome sequencing from \'Yinhong\' grape at the young fruit stage (S1), the second expansion stage (S2), the veraison stage (S3), and the ripening stage (S4), and from \'Sweet Sapphire\' grape at the third expansion stage (T1), the veraison stage (T2), and the ripening stage (T3).',
-    fruit_aroma_des: 'The berries of 10-year-old \'Hanxiangmi\' grapevines at the stone-hardening stage were treated with exogenous plant growth regulators: 2.0 μmol·L⁻¹ strigolactone (G2), 1.0 μmol·L⁻¹ strigolactone inhibitor (T), and water (CK). Mature berries were selected for transcriptome sequencing.',
-    fruit_astringency_des: 'Five-year-old table grape \'Black Emperor\' vines with uniform growth vigor and no obvious pests or diseases were selected. At the late stage of berry stone-hardening, the fruit clusters were dipped in solutions of strigolactone (GR24), strigolactone biosynthesis inhibitor (Tis108), brassinolide (BR), brassinolide biosynthesis inhibitor (BRZ), and melatonin (Mel), respectively. The specific treatment concentrations are shown in Table 1. Mature berries were harvested, and the materials showing the most significant differences (CK, BR-1, and GR-3) were chosen for transcriptome sequencing.',
+    fruitAroma_des: 'The berries of 10-year-old \'Hanxiangmi\' grapevines at the stone-hardening stage were treated with exogenous plant growth regulators: 2.0 μmol·L⁻¹ strigolactone (G2), 1.0 μmol·L⁻¹ strigolactone inhibitor (T), and water (CK). Mature berries were selected for transcriptome sequencing.',
+    fruitAstringent_des: 'Five-year-old table grape \'Black Emperor\' vines with uniform growth vigor and no obvious pests or diseases were selected. At the late stage of berry stone-hardening, the fruit clusters were dipped in solutions of strigolactone (GR24), strigolactone biosynthesis inhibitor (Tis108), brassinolide (BR), brassinolide biosynthesis inhibitor (BRZ), and melatonin (Mel), respectively. The specific treatment concentrations are shown in Table 1. Mature berries were harvested, and the materials showing the most significant differences (CK, BR-1, and GR-3) were chosen for transcriptome sequencing.',
     fruitFirmness1_des: 'The berries of 15-year-old \'Yinhong\' grapevines at the stone-hardening stage were sprayed with water (TK), 2.5 μmol/L SNP, 5 μmol/L SNP, 10 μmol/L SNP, 20 μmol/L SNP, 40 μmol/L SNP, 1.5 mmol/L GA₃, 3 mmol/L GA₃, 6 mmol/L GA₃, 12 mmol/L GA₃, 24 mmol/L GA₃, and a combined SNP/GA₃ treatment (LH). Mature berries were selected for transcriptome sequencing.',
     fruitFirmness2_des: 'The berries of \'Yinhong\' grapevines at the stone-hardening stage were sprayed with 0 (CK), 0.2, 0.4, 0.6, and 0.8 mg/L brassinolide (BR), as well as 0.5 and 1 mg/L brassinolide inhibitor (BZR). The mature berry materials exhibiting the most significant differences in firmness—peel from the 0.2 mg/L BR and 0.5 mg/L BZR treatments, and flesh from the 0.6 mg/L BR and 1 mg/L BZR treatments—were separately selected for transcriptome sequencing.',
     fruitMetabolism_des: 'Yinhong\' grapevines at the young fruit stage were selected and treated with 0, 20, 50, 100, and 150 mM sucrose solutions via root application. The root application was performed every 12 days, and samples were collected every 6 days. The berries at véraison from the 0 and 150 mM treatments, which showed the most significant differences, were selected for transcriptome sequencing.',
@@ -967,14 +967,14 @@ export const locales = {
     traits: "Traits",
     length: "Length",
     abbreviation: "Abbreviation Reference Table",
-    grape_skin_color: "Grape Skin Color",
-    grape_flesh_color: "Grape Flesh Color",
-    grape_skin_hardness: "Grape Skin Hardness",
-    grape_flesh_hardness: "Grape Flesh Hardness",
-    grape_glandular_pubescent_traits: "Grape Glandular and Pubescent Traits",
-    grape_vegetative_organ_coloration: "Grape Vegetative Organ Coloration",
-    grape_skin_cellulose: "Grape Skin Cellulose",
-    grape_flesh_cellulose: "Grape Flesh Cellulose",
+    gwasColorFruit: "Grape Flesh Color",
+    gwasColorPeel: "Grape Skin Color",
+    gwasFirmnessFruit: "Grape Skin Hardness",
+    gwasFirmnessPeer: "Grape Flesh Hardness",
+    gwasFuzz: "Grape Glandular and Pubescent Traits",
+    gwasOrgan: "Grape Vegetative Organ Coloration",
+    gwasFiberFruit: "Grape Skin Cellulose",
+    gwasFiberFeer: "Grape Flesh Cellulose",
     reference: "Reference",
 
     "qseqid": "Query ID",
@@ -990,4 +990,28 @@ export const locales = {
     "bitscore": "Bit Score",
     harmonization: 'Gene ID harmonization'
   },
+};
+
+
+export const homeI18n = {
+  title: {
+    zh: '葡萄种质资源与多组学数据库',
+    en: 'Grape Germplasm Resources and Multi-Omics Database（GGMD）'
+  },
+  welcome: {
+    zh: '欢迎访问',
+    en: 'Welcome to the '
+  },
+  paragraph1: {
+    zh: '葡萄属（Vitis）是世界范围内重要的果树类群之一，广泛用于鲜食、酿酒、制干及加工等多个领域，在农业生产、食品工业和经济发展中具有重要地位。葡萄种质资源丰富，栽培品种繁多，遗传背景复杂，具有果实品质、抗逆性、成熟期、耐贮运性等多样化重要农艺性状，是开展遗传改良、分子育种和种质创新的重要基础材料。',
+    en: 'The genus Vitis is one of the most important fruit tree groups worldwide and is widely used for table grapes, winemaking, raisin production, and various processed products, playing a significant role in agricultural production, the food industry, and economic development. Grape germplasm resources are abundant, with numerous cultivated varieties, complex genetic backgrounds, and diverse important agronomic traits, including fruit quality, stress resistance, ripening time, and storability and transportability. These resources provide essential materials for genetic improvement, molecular breeding, and germplasm innovation.'
+  },
+  paragraph2: {
+    zh: '我国是葡萄的重要起源与栽培利用地区之一，长期积累了丰富的葡萄种质资源，并在品种选育、栽培利用和基础研究方面取得了显著进展。随着基因组学、转录组学、代谢组学及表型组学等多组学技术的快速发展，系统整合葡萄种质资源信息与多维生物学数据，已成为解析重要性状形成机制、挖掘关键功能基因和服务精准育种的重要途径。',
+    en: 'China is one of the important regions for the origin, cultivation, and utilization of grapes, with a long history of accumulating rich grape germplasm resources and achieving remarkable progress in variety breeding, cultivation, and basic research. With the rapid development of genomics, transcriptomics, metabolomics, and phenomics, the systematic integration of grape germplasm information with multidimensional biological data has become an important approach for elucidating the mechanisms underlying key traits, identifying functional genes, and supporting precision breeding.'
+  },
+  paragraph3: {
+    zh: '本数据库立足于葡萄种质资源保护、评价与利用，集成葡萄种质信息、表型数据、基因组数据、转录组数据、代谢组数据及相关功能注释信息，致力于构建服务于葡萄遗传学、生物学与育种研究的综合性数据平台。该数据库将为葡萄重要性状基因挖掘、分子机制解析、优异种质创制及产业应用提供有力的数据支撑和研究工具。',
+    en: 'Based on the conservation, evaluation, and utilization of grape germplasm resources, this database integrates germplasm information, phenotypic data, genomic data, transcriptomic data, metabolomic data, and related functional annotation information. It is dedicated to building a comprehensive data platform for grape genetics, biology, and breeding research. This database will provide strong data support and research tools for the identification of genes controlling important traits, the dissection of molecular mechanisms, the creation of elite germplasm, and industrial applications in grapevine.'
+  }
 };

@@ -52,7 +52,6 @@ export default async function handler(
   try {
     // 获取前端传参
     const { table, page = 1, size = 10, params = '' } = req.query;
-    console.log(table, page, size, params, 11111);
     const paramsStr = getQueryParam(params); // 转为纯 string
     const parsedParams = safeParseParams(paramsStr); // 安全解析 JSON
     const skip = (Number(page) - 1) * Number(size); // 计算分页跳过数

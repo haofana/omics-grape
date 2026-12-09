@@ -14,7 +14,7 @@ const { Content } = Layout;
 
 const Transcription = ({ type }: { type: string } ) =>
 {
-  const t = useI18n();
+const { t } = useI18n();
   const { token: { colorBorder, borderRadiusLG }, } = theme.useToken();
   const [data, setData] = useState([]);
   const [total, setTotal] = useState(0);
@@ -305,15 +305,15 @@ const Transcription = ({ type }: { type: string } ) =>
   const tabItems = [
     {
       key: 'fruitDevelopment',
-      label: t.fruit_development,
+      label: t.fruitDevelopment,
     },
     {
       key: 'fruitAroma',
-      label: t.fruit_aroma,
+      label: t.fruitAroma,
     },
     {
       key: 'fruitAstringent',
-      label: t.fruit_astringency,
+      label: t.fruitAstringent,
     },
     {
       key: 'fruitFirmness1',
@@ -321,7 +321,7 @@ const Transcription = ({ type }: { type: string } ) =>
     },
     {
       key: 'fruitMetabolism',
-      label: t.sugar_acid_metabolism,
+      label: t.fruitMetabolism,
     },
     {
       key: 'fruitShape1',
@@ -424,17 +424,17 @@ const Transcription = ({ type }: { type: string } ) =>
         {
           (activeKey === 'fruitFirmness1' || activeKey === 'fruitFirmness2') &&
           <Segmented
-            value={activeKey === 'fruitFirmness1' ? t._ga_no : t._br}
-            options={[t._ga_no, t._br]}
-            onChange={(value) => {  setPage(1); t._ga_no === value ? setActiveKey('fruitFirmness1') : setActiveKey('fruitFirmness2') }}
+            value={activeKey === 'fruitFirmness1' ? t.fruitFirmness1 : t.fruitFirmness2}
+            options={[t.fruitFirmness1, t.fruitFirmness2]}
+            onChange={(value) => {  setPage(1); t.fruitFirmness1 === value ? setActiveKey('fruitFirmness1') : setActiveKey('fruitFirmness2') }}
           />
         }
         {
           (activeKey === 'fruitShape1' || activeKey === 'fruitShape2') &&
           <Segmented
-            value={activeKey === 'fruitShape1' ? t._ga_6ba : t._strigolactone}
-            options={[t._ga_6ba, t._strigolactone]}
-            onChange={(value) => { ; setPage(1); t._ga_6ba === value ? setActiveKey('fruitShape1') : setActiveKey('fruitShape2') }}
+            value={activeKey === 'fruitShape1' ? t.fruitShape1 : t.fruitShape2}
+            options={[t.fruitShape1, t.fruitShape2]}
+            onChange={(value) => { ; setPage(1); t.fruitShape1 === value ? setActiveKey('fruitShape1') : setActiveKey('fruitShape2') }}
           />
         }
         <Table

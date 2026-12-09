@@ -1,5 +1,5 @@
-import React, {useEffect, useState} from 'react'
-import {Spin, Layout, Tabs, theme, Button, Checkbox, Card, Table, Form, Input} from 'antd';
+import React, { useEffect, useState } from 'react'
+import { Spin, Layout, Tabs, theme, Button, Checkbox, Card, Table, Form, Input } from 'antd';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
 import { vs } from 'react-syntax-highlighter/dist/esm/styles/hljs'
 import '../index.css';
@@ -9,6 +9,7 @@ import { useI18n } from "../../hooks/useI18n";
 const { Content } = Layout;
 const { TextArea } = Input;
 const CheckboxGroup = Checkbox.Group;
+
 const getPidentColor = (p) => {
   if (p >= 95) return '#2E8B57'
   if (p >= 80) return '#32CD32'
@@ -17,9 +18,9 @@ const getPidentColor = (p) => {
 }
 
 export default function BlastMultiDB() {
-  const t = useI18n();
-  const [program, setProgram] = useState('blastn')  // 选择基因组/蛋白tab
-  const [activeTab, setActiveTab] = useState('1')  // 输出结果tab
+  const { t } = useI18n();
+  const [program, setProgram] = useState('blastn')
+  const [activeTab, setActiveTab] = useState('1')
   const [params, setParams] = useState({});
   const [form] = Form.useForm();
   const [DBOptions, setDBOptions] = useState(CDSlist);
@@ -27,12 +28,11 @@ export default function BlastMultiDB() {
   const [queryLen, setQueryLen] = useState(0)
   const [loading, setLoading] = useState(false)
 
-  useEffect(()=>{
+  useEffect(() => {
     form.resetFields();
     setDBOptions(program === 'blastn' ? CDSlist : ProteinList);
   }, [program]);
 
-  // 分类 cds/pro
   const items = [
     {
       key: 'blastn',
@@ -40,13 +40,13 @@ export default function BlastMultiDB() {
     }, {
       key: 'blastp',
       label: 'Blastp protein'
-    }]
+    }
+  ]
   const onChange = key => {
     setProgram(key)
   }
 
   const onFinish = async (values) => {
-    // setParams(values)
     setLoading(true)
     setActiveTab('1')
     const { seq, databaseList, evalue, wordSize, maxTarget } = values;
@@ -59,7 +59,7 @@ export default function BlastMultiDB() {
       body: JSON.stringify({
         sequence: seq,
         program: program,
-        dblist: DBOptions.filter(item=>databaseList.includes(item.name)).map(i=>i.db), // 勾选的库
+        dblist: databaseList, // 直接是勾选的 db 数组
         wordSize,
         evalue,
         maxTarget
@@ -69,16 +69,24 @@ export default function BlastMultiDB() {
     setResult(data)
     setLoading(false)
   };
-  const {token: { colorBorder, borderRadiusLG },} = theme.useToken();
+
+  const { token: { colorBorder, borderRadiusLG } } = theme.useToken();
+
+  // 转成 antd CheckboxGroup 选项：value=db，label=翻译后的名称
+  const checkboxOptions = DBOptions.map(item => ({
+    label: t(item.labelKey),
+    value: item.db
+  }))
 
   const selectAll = () => {
-    form.setFieldValue( 'databaseList', DBOptions.map(item=>item.name))
+    form.setFieldValue('databaseList', DBOptions.map(item => item.db))
   }
   const inverse = () => {
-    form.setFieldValue( 'databaseList', [])
+    form.setFieldValue('databaseList', [])
   }
+
   const setSeq = () => {
-    form.setFieldValue( 'seq', '>Vitvi05g01265_t001\tVitvi05g01265|cdna chromosome:PN40024.v4:5:18622473:18624191:1 gene:Vitvi05g01265 gene_biotype:protein_coding transcript_biotype:protein_coding description:Vitvi05g01265\n' +
+    form.setFieldValue('seq', '>Vitvi05g01265_t001\tVitvi05g01265|cdna chromosome:PN40024.v4:5:18622473:18624191:1 gene:Vitvi05g01265 gene_biotype:protein_coding transcript_biotype:protein_coding description:Vitvi05g01265\n' +
       'CTCAAGTCTTAACCCCTATATATATATGCCATTTCCTCCCTTTCCTAAAACCCCACATCCAATTCTACAAAACCCTCTCTTCTCTTCTCTTCTCACAAAA\n' +
       'TGGGGTCTTCTTCAAATGGGTATTCAGTGTTTTTGTTGCTTTTTGCAGTGGTGGTGGCTACTGCCTCCGCTAGTAACTTCTATCAAGACTTTGACCTTAC\n' +
       'ATGGGGTGATAATCGTGCTAAGATCTTCAATGGAGGACAGCTGCTGTCTCTCTCCCTAGACCAGGCATCTGGCTCTGGGTTTCAGTCCAAGAAGGAGTAT\n' +
@@ -94,16 +102,14 @@ export default function BlastMultiDB() {
       'TTGAAT')
   }
 
-  // Tab 1: Descriptions（结果列表）
   const descColumns = [
     { title: 'Description', dataIndex: 'description', key: 'desc', width: '60%' },
     { title: 'Bit Score', dataIndex: 'bitscore', key: 'bitscore', width: '15%' },
     { title: 'E-value', dataIndex: 'evalue', key: 'evalue', width: '25%', render: e => e.toExponential(2) }
   ]
 
-  // Tab 2: Graphic Summary（彩色条带图）
   const renderGraphicSummary = () => {
-    if (!result?.graphicHits.length) return <p>No hits found</p>
+    if (!result?.graphicHits?.length) return <p>No hits found</p>
     const queryLen = result.queryLen
     const svgWidth = 1000
     const barHeight = 16
@@ -113,19 +119,16 @@ export default function BlastMultiDB() {
       <div style={{ padding: '20px' }}>
         <h3>Distribution of the top {result.graphicHits.length} Blast Hits</h3>
         <svg width={svgWidth} height={result.graphicHits.length * (barHeight + gap) + 60}>
-          {/* Query 参考条 */}
           <rect x={0} y={10} width={svgWidth} height={20} fill="#87CEEB" rx={4} />
-          <text x={svgWidth/2} y={25} textAnchor="middle" fontSize={16} fontWeight="bold">Query</text>
-          {/* 坐标刻度 */}
+          <text x={svgWidth / 2} y={25} textAnchor="middle" fontSize={16} fontWeight="bold">Query</text>
           {[0, 200, 400, 600, 800, 1000].map(x => (
             <g key={x}>
-              <line x1={(x/1000)*svgWidth} y1={30} x2={(x/1000)*svgWidth} y2={40} stroke="#000" />
-              <text x={(x/1000)*svgWidth} y={55} textAnchor="middle" fontSize={12}>
-                {Math.round((x/1000)*queryLen)}
+              <line x1={(x / 1000) * svgWidth} y1={30} x2={(x / 1000) * svgWidth} y2={40} stroke="#000" />
+              <text x={(x / 1000) * svgWidth} y={55} textAnchor="middle" fontSize={12}>
+                {Math.round((x / 1000) * queryLen)}
               </text>
             </g>
           ))}
-          {/* 匹配条带 */}
           {result.graphicHits.map((hit, i) => {
             const x = (hit.qstart / queryLen) * svgWidth
             const width = ((hit.qend - hit.qstart) / queryLen) * svgWidth
@@ -146,9 +149,8 @@ export default function BlastMultiDB() {
     )
   }
 
-  // Tab 3: Alignments（详细比对）
   const renderAlignments = () => {
-    if (!result?.alignments.length) return <p>No alignments found</p>
+    if (!result?.alignments?.length) return <p>No alignments found</p>
     return result.alignments.map((align, i) => (
       <Card key={i} title={`${align.db} | ${align.header}`} style={{ marginBottom: 20 }}>
         <SyntaxHighlighter
@@ -164,9 +166,8 @@ export default function BlastMultiDB() {
     ))
   }
 
-  // Tab 4: Taxonomy（分类学）
   const renderTaxonomy = () => {
-    if (!result?.taxonomy.length) return <p>No taxonomy data</p>
+    if (!result?.taxonomy?.length) return <p>No taxonomy data</p>
     return (
       <div style={{ padding: '20px' }}>
         {result.taxonomy.map((tax, i) => (
@@ -196,11 +197,9 @@ export default function BlastMultiDB() {
         <Form
           form={form}
           name="blast"
-          // layout="inline"
           style={{ width: '100%', marginBottom: 20 }}
           initialValues={{ evalue: '1e-5', wordSize: '28', maxTarget: '10' }}
           onFinish={onFinish}
-          // onFinishFailed={onFinishFailed}
           autoComplete="off"
           labelAlign="right"
           labelCol={{ span: 4 }}
@@ -213,9 +212,7 @@ export default function BlastMultiDB() {
           >
             <TextArea style={{ width: 800 }} autoSize={{ minRows: 4, maxRows: 10 }} allowClear={true} />
           </Form.Item>
-          <Form.Item
-            label={null}
-          >
+          <Form.Item label={null}>
             <a onClick={setSeq}>example</a>
           </Form.Item>
           <Form.Item
@@ -223,7 +220,7 @@ export default function BlastMultiDB() {
             name="databaseList"
             rules={[{ required: true, message: 'Database is required!' }]}
           >
-            <CheckboxGroup options={DBOptions.map(item=>item.name)} />
+            <CheckboxGroup options={checkboxOptions} />
           </Form.Item>
           <Form.Item label={null}>
             <Button type="primary" onClick={selectAll} size="small">
@@ -238,30 +235,28 @@ export default function BlastMultiDB() {
             name="evalue"
             rules={[{ required: true, message: 'Evalue is required!' }]}
           >
-            <Input style={{ width: 150 }}/>
+            <Input style={{ width: 150 }} />
           </Form.Item>
           <Form.Item
             label='Word size'
             name="wordSize"
-            rules={[{ required: true, message: 'Evalue is required!' }]}
+            rules={[{ required: true, message: 'Word size is required!' }]}
           >
-            <Input style={{ width: 150 }}/>
+            <Input style={{ width: 150 }} />
           </Form.Item>
           <Form.Item
             label='Max target seqs'
             name="maxTarget"
-            rules={[{ required: true, message: 'Evalue is required!' }]}
+            rules={[{ required: true, message: 'Max target seqs is required!' }]}
           >
-            <Input style={{ width: 150 }}/>
+            <Input style={{ width: 150 }} />
           </Form.Item>
           <Form.Item label={null}>
             <Button type="primary" htmlType="submit">
               {t.start}
             </Button>
           </Form.Item>
-
         </Form>
-
         {result && (
           <Tabs
             activeKey={activeTab}

@@ -28,7 +28,7 @@ const data = [
 
 const TreatmentModal: React.FC<TreatmentModalProps> = ({ open, onCancel }) => {
   const { token: { colorBorder, borderRadiusLG }, } = theme.useToken();
-  const t = useI18n();
+const { t } = useI18n();
 
   const columns = [
     {

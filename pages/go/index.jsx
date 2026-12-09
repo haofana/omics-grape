@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import {Button, Input, Card, Tabs, Table, Tag, Layout, theme} from 'antd';
 import '../index.css';
+import {useI18n} from "../../hooks/useI18n";
 const { Content } = Layout;
 
 export default function GoEnrich() {
+  const { t } = useI18n();
   const [geneText, setGeneText] = useState('');
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState([]);
@@ -31,36 +33,36 @@ export default function GoEnrich() {
 
   const columns = [
     { title: 'GO ID', dataIndex: 'goId', key: 'goId' },
-    { title: '功能名称', dataIndex: 'goName', key: 'goName', width: 300 },
+    { title: t['go_function'], dataIndex: 'goName', key: 'goName', width: 300 },
     {
-      title: '分类', dataIndex: 'category', key: 'category', render: (cat) => (
+      title: t['category'], dataIndex: 'category', key: 'category', render: (cat) => (
         <Tag color={cat === 'BP' ? 'blue' : cat === 'MF' ? 'orange' : 'green'}>{cat}</Tag>
       )
     },
-    { title: 'P值', dataIndex: 'pValue', key: 'pValue' },
+    { title: t['p_value'], dataIndex: 'pValue', key: 'pValue' },
     { title: 'FDR', dataIndex: 'fdr', key: 'fdr' },
-    { title: '富集基因数', dataIndex: 'count', key: 'count' },
+    { title: t['go_genes'], dataIndex: 'count', key: 'count' },
   ];
   const { token: { colorBorder } } = theme.useToken();
 
   return (
     <Content style={{ padding: '16px 48px', backgroundColor: colorBorder, minHeight: 'calc(100vh - 64px)' }}>
       <div className={'item-title '}>
-        🍇 葡萄 GO 富集分析
+        🍇{t['GO Enrichment Analysis']}
       </div>
       <Input.TextArea
         rows={6}
         value={geneText}
         onChange={(e) => setGeneText(e.target.value)}
-        placeholder="输入葡萄基因ID，一行一个"
+        placeholder={t['go_placeholder']}
         style={{ marginBottom: 16 }}
       />
       <Button type="primary" onClick={run} loading={loading}>
-        开始富集分析
+        {t['go_start']}
       </Button>
 
       <div className={'item-title '}>
-        富集结果
+        {t['go_result']}
       </div>
 
       <Tabs defaultActiveKey="BP">

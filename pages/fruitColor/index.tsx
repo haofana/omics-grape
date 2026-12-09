@@ -15,7 +15,7 @@ const { Content } = Layout;
 
 const Metabolism = () =>
 {
-  const t = useI18n();
+const { t } = useI18n();
   const { token: { colorBorder, borderRadiusLG }, } = theme.useToken();
   const [data, setData] = useState([]);
   const [total, setTotal] = useState(0);
@@ -31,10 +31,10 @@ const Metabolism = () =>
   const items = [
     {
       key: 'gwasColorFruit',
-      label: t.grape_skin_color
+      label: t.gwasColorFruit
     }, {
       key: 'gwasColorPeel',
-      label: t.grape_flesh_color
+      label: t.gwasColorPeel
     }]
   const onChange = (key: string) => {
     setActiveKey(key)

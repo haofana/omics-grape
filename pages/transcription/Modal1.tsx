@@ -50,53 +50,53 @@ const data = [
 
 const TreatmentModal: React.FC<TreatmentModalProps> = ({ open, onCancel, activeKey }) => {
   const { token: { colorBorder, borderRadiusLG }, } = theme.useToken();
-  const t = useI18n();
+const { t } = useI18n();
   const tranItems = [
     {
       key: 'fruitDevelopment',
-      label: t.fruit_development,
+      label: t.fruitDevelopment,
       description: t.fruitDevelopment_des,
       img: img1
     },
     {
       key: 'fruitAroma',
-      label: t.fruit_aroma,
-      description: t.fruit_aroma_des,
+      label: t.fruitAroma,
+      description: t.fruitAroma_des,
       img: img2
     },
     {
       key: 'fruitAstringent',
-      label: t.fruit_astringency,
-      description: t.fruit_astringency_des,
+      label: t.fruitAstringent,
+      description: t.fruitAstringent_des,
       table: true,
       img: img3
     },
     {
       key: 'fruitFirmness1',
-      label: t.fruit_firmness + '-' + t._ga_no,
+      label: t.fruit_firmness + '-' + t.fruitFirmness1,
       description: t.fruitFirmness1_des,
       img: img4
     },
     {
       key: 'fruitFirmness2',
-      label: t.fruit_firmness + '-' + t._br,
+      label: t.fruit_firmness + '-' + t.fruitFirmness2,
       description: t.fruitFirmness2_des,
     },
     {
       key: 'fruitMetabolism',
-      label: t.sugar_acid_metabolism,
+      label: t.fruitMetabolism,
       description: t.fruitMetabolism_des,
       img: img5
     },
     {
       key: 'fruitShape1',
-      label: t.fruitShape + '-' + t._ga_6ba,
+      label: t.fruitShape + '-' + t.fruitShape1,
       description: t.fruitShape1_des,
       img: img6
     },
     {
       key: 'fruitShape2',
-      label: t.fruitShape + '-' + t._strigolactone,
+      label: t.fruitShape + '-' + t.fruitShape2,
       description: t.fruitShape2_des,
       img: img7
     }]

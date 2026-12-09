@@ -1,15 +1,14 @@
 import { useState, useRef, useEffect } from 'react'
-import {
-  Card, Input, Button, List, Typography, Space,
-  Table, Divider, Layout, theme
-} from 'antd'
+import { Card, Input, Button, List, Typography, Space, Layout, theme } from 'antd'
 import { SendOutlined } from '@ant-design/icons'
+import { useI18n } from '@/hooks/useI18n'
 import '../index.css'
 
 const { Title } = Typography
 const { Content } = Layout;
 
 export default function Index() {
+  const { t } = useI18n();
   const [chatList, setChatList] = useState([
     {
       role: 'assistant',
@@ -57,7 +56,7 @@ export default function Index() {
   return (
     <Content style={{ padding: '16px 48px', backgroundColor: colorBorder, minHeight: 'calc(100vh - 64px)' }}>
       <div className={'item-title '}>
-        葡萄数据库 AI 助手
+        {t['GDAI_Assistant']}
       </div>
 
       <Card
@@ -111,7 +110,6 @@ export default function Index() {
             loading={loading}
             onClick={handleSend}
           >
-            发送
           </Button>
         </Space.Compact>
       </Card>

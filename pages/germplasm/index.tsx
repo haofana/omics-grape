@@ -33,7 +33,7 @@ const Germplasm = () =>
   const [loading, setLoading] = useState(false);
   const [form] = Form.useForm();
 
-  const t = useI18n();
+  const { t } = useI18n();
   const columns: TableProps<GrapeItem>['columns'] = [
     // {
     //   title: '序号',

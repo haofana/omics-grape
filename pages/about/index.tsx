@@ -6,7 +6,7 @@ const { Content } = Layout;
 
 export default function LabIntro() {
   const { token: { colorBorder }, } = theme.useToken();
-  const t = useI18n();
+const { t } = useI18n();
 
   return (
     <Content style={{ padding: '16px 48px', backgroundColor: colorBorder, minHeight: 'calc(100vh - 64px)', fontSize: '14px' }}>

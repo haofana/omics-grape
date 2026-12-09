@@ -41,7 +41,7 @@ type FieldType = {
 
 const Berry = () =>
 {
-  const t = useI18n();
+const { t } = useI18n();
   const { token: { colorBorder, borderRadiusLG }, } = theme.useToken();
   const [data, setData] = useState<BerryItem[]>([]);
   const [total, setTotal] = useState(0);

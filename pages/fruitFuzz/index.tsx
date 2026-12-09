@@ -16,7 +16,7 @@ const { Content } = Layout;
 
 const Metabolism = () =>
 {
-  const t = useI18n();
+const { t } = useI18n();
   const { token: { colorBorder, borderRadiusLG }, } = theme.useToken();
   const [data, setData] = useState([]);
   const [total, setTotal] = useState(0);
@@ -32,7 +32,7 @@ const Metabolism = () =>
   const items = [
     {
       key: 'gwasFuzz',
-      label: t.grape_glandular_pubescent_traits
+      label: t.gwasFuzz
     }]
   const onChange = (key: string) => {
     setActiveKey(key)

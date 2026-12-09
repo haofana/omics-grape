@@ -293,7 +293,7 @@ model FruitAroma {
   gene_biotype     String?
   gene_description String?
   no               Int     @id @default(autoincrement())
-  description String? @db.Text
+  description      String?
 
   @@map("fruit_aroma")
 }
@@ -339,59 +339,59 @@ model FruitAstringent {
   gene_description String?
   tf_family        String?
   no               Int     @id @default(autoincrement())
-  description String? @db.Text
+  description      String?
 
   @@map("fruit_astringent")
 }
 
 model FruitDevelopment {
-  gene_id  String?
-  fpkm_s1a Int?
-  fpkm_s1b Int?
-  fpkm_s1c Int?
-  fpkm_s2a Int?
-  fpkm_s2b Int?
-  fpkm_s2c Int?
-  fpkm_s3a Int?
-  fpkm_s3b Int?
-  fpkm_s3c Int?
-  fpkm_s4a Int?
-  fpkm_s4b Int?
-  fpkm_s4c Int?
-  fpkm_t1a Int?
-  fpkm_t1b Int?
-  fpkm_t1c Int?
-  fpkm_t2a Int?
-  fpkm_t2b Int?
-  fpkm_t2c Int?
-  fpkm_t3a Int?
-  fpkm_t3b Int?
-  fpkm_t3c Int?
-  no       Int     @id @default(autoincrement())
-  description String? @db.Text
+  gene_id     String?
+  fpkm_s1a    Int?
+  fpkm_s1b    Int?
+  fpkm_s1c    Int?
+  fpkm_s2a    Int?
+  fpkm_s2b    Int?
+  fpkm_s2c    Int?
+  fpkm_s3a    Int?
+  fpkm_s3b    Int?
+  fpkm_s3c    Int?
+  fpkm_s4a    Int?
+  fpkm_s4b    Int?
+  fpkm_s4c    Int?
+  fpkm_t1a    Int?
+  fpkm_t1b    Int?
+  fpkm_t1c    Int?
+  fpkm_t2a    Int?
+  fpkm_t2b    Int?
+  fpkm_t2c    Int?
+  fpkm_t3a    Int?
+  fpkm_t3b    Int?
+  fpkm_t3c    Int?
+  no          Int     @id @default(autoincrement())
+  description String?
 
   @@map("fruit_development")
 }
 
 model FruitFirmness1 {
-  gene_id    String?
-  fpkm_ck_1  Int?
-  fpkm_ck_2  Int?
-  fpkm_ck_3  Int?
-  fpkm_ga_1  Int?
-  fpkm_ga_2  Int?
-  fpkm_ga_3  Int?
-  fpkm_lh_1  Int?
-  fpkm_lh_2  Int?
-  fpkm_lh_3  Int?
-  fpkm_snp_1 Int?
-  fpkm_snp_2 Int?
-  fpkm_snp_3 Int?
-  fpkm_ta_1  Int?
-  fpkm_ta_2  Int?
-  fpkm_ta_3  Int?
-  no         Int     @id @default(autoincrement())
-  description String? @db.Text
+  gene_id     String?
+  fpkm_ck_1   Int?
+  fpkm_ck_2   Int?
+  fpkm_ck_3   Int?
+  fpkm_ga_1   Int?
+  fpkm_ga_2   Int?
+  fpkm_ga_3   Int?
+  fpkm_lh_1   Int?
+  fpkm_lh_2   Int?
+  fpkm_lh_3   Int?
+  fpkm_snp_1  Int?
+  fpkm_snp_2  Int?
+  fpkm_snp_3  Int?
+  fpkm_ta_1   Int?
+  fpkm_ta_2   Int?
+  fpkm_ta_3   Int?
+  no          Int     @id @default(autoincrement())
+  description String?
 
   @@map("fruit_firmness_1")
 }
@@ -479,17 +479,17 @@ model FruitMetabolism {
 }
 
 model FruitShape1 {
-  gene_id   String?
-  fpkm_c1_1 Int?
-  fpkm_c1_2 Int?
-  fpkm_c1_3 Int?
-  fpkm_ck_1 Int?
-  fpkm_ck_3 Int?
-  fpkm_z1_1 Int?
-  fpkm_z1_2 Int?
-  fpkm_z1_3 Int?
-  no        Int     @id @default(autoincrement())
-  description String? @db.Text
+  gene_id     String?
+  fpkm_c1_1   Int?
+  fpkm_c1_2   Int?
+  fpkm_c1_3   Int?
+  fpkm_ck_1   Int?
+  fpkm_ck_3   Int?
+  fpkm_z1_1   Int?
+  fpkm_z1_2   Int?
+  fpkm_z1_3   Int?
+  no          Int     @id @default(autoincrement())
+  description String?
 
   @@map("fruit_shape_1")
 }
@@ -692,4 +692,41 @@ model Harmonization {
   bitscore String?
 
   @@map("harmonization")
+}
+
+model Menu {
+  id        String    @id @default(cuid())
+  name      String
+  path      String
+  icon      String?
+  parentId  String?
+  sort      Int?
+  enabled   Boolean?  @default(true)
+  createdAt DateTime? @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime? @default(now()) @updatedAt @db.Timestamptz(6)
+  nameEn    String    @unique
+  table     String?
+  parent    Menu?     @relation("MenuTree", fields: [parentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  children  Menu[]    @relation("MenuTree")
+  filterConfig String?
+
+  @@index([parentId], map: "idx_menu_parent_id")
+}
+
+model Admin {
+  id        String    @id
+  username  String    @unique
+  password  String
+  createdAt DateTime? @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime? @default(now()) @db.Timestamptz(6)
+
+  @@ignore
+}
+
+model I18nEntry {
+  key       String   @id @unique  // 词条key唯一，一行同时存中英
+  zh        String   // 中文
+  en        String   // 英文
+
+  @@index([key])
 }

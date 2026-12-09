@@ -19,7 +19,7 @@ const { Content } = Layout;
 const Genome = () =>
 {
   const { token: { colorBorder } } = theme.useToken();
-  const t = useI18n();
+const { t } = useI18n();
   const columns: TableProps<DataType>['columns'] = [
     {
       title: t.species,

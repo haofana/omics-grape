@@ -50,7 +50,7 @@ type FieldType = {
 };
 const Leaf = () =>
 {
-  const t = useI18n();
+const { t } = useI18n();
   const { token: { colorBorder, borderRadiusLG }, } = theme.useToken();
   const [data, setData] = useState<LeafItem[]>([]);
   const [total, setTotal] = useState(0);

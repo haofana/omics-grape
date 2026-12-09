@@ -3,10 +3,12 @@ import echarts from 'echarts/dist/echarts.min.js';
 import {Button, Card, Upload, Table, Select, Space, Empty, message, Input, theme, Layout} from 'antd'
 import { UploadOutlined, DownloadOutlined, FileTextOutlined } from '@ant-design/icons'
 import '../index.css';
+import {useI18n} from "../../hooks/useI18n";
 
 const { Content } = Layout;
 const { TextArea } = Input;
 export default function KeggEnrich() {
+  const { t } = useI18n();
   // 表单状态
   const [geneText, setGeneText] = useState('')
   const [fdrCut, setFdrCut] = useState(0.05)
@@ -154,19 +156,19 @@ Vitvi00g00615`
 
   // 表格列定义
   const tableColumns = [
-    { title: 'KEGG通路ID', dataIndex: 'pathwayId', width: 130 },
-    { title: '通路名称', dataIndex: 'pathwayName', ellipsis: true },
-    { title: '富集基因数', dataIndex: 'hitCount', width: 100, sorter: (a, b) => b.hitCount - a.hitCount },
-    { title: '通路背景基因', dataIndex: 'bgCount', width: 110 },
-    { title: 'P值', dataIndex: 'pValue', width: 130 },
-    { title: 'FDR校正', dataIndex: 'fdr', width: 140 },
-    { title: '富集基因', dataIndex: 'hitGenes', render: arr => arr.join('、') }
+    { title: 'KEGG_ID', dataIndex: 'pathwayId', width: 130 },
+    { title: t['pathway'], dataIndex: 'pathwayName', ellipsis: true },
+    { title: t['go_genes'], dataIndex: 'hitCount', width: 100, sorter: (a, b) => b.hitCount - a.hitCount },
+    { title: t['pathway_background_gene'], dataIndex: 'bgCount', width: 110 },
+    { title: t['p_value'], dataIndex: 'pValue', width: 130 },
+    { title: 'FDR', dataIndex: 'fdr', width: 140 },
+    { title: t['go_genes'], dataIndex: 'hitGenes', render: arr => arr.join('、') }
   ]
 
   const { token: { colorBorder } } = theme.useToken();
   return (
     <Content style={{ padding: '16px 48px', backgroundColor: colorBorder, minHeight: 'calc(100vh - 64px)' }}>
-      <div className={'item-title '}>KEGG 富集分析</div>
+      <div className={'item-title '}>{t['KEGG_enrichment']}</div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 330px', gap: 24 }}>
           <div>
             <TextArea
@@ -176,18 +178,18 @@ Vitvi00g00615`
               placeholder="Vitvi00g00444"
             />
             <Space style={{ marginTop: 12 }}>
-              <Button type="primary" onClick={() => setGeneText(demoGene)}>填充示例</Button>
-              <Button type="primary" onClick={() => setGeneText('')}>清空</Button>
+              <Button type="primary" onClick={() => setGeneText(demoGene)}>{t['filling']}</Button>
+              <Button type="primary" onClick={() => setGeneText('')}>{t['inverse']}</Button>
               <Upload beforeUpload={handleUpload} showUploadList={false}>
-                <Button type="primary" icon={<UploadOutlined />}>上传txt/csv</Button>
+                <Button type="primary" icon={<UploadOutlined />}>txt/csv</Button>
               </Upload>
             </Space>
           </div>
           <div style={{ color: '#000' }}>
-            <p style={{ marginBottom: 8 }}>筛选配置</p>
+            <p style={{ marginBottom: 8 }}>{t['config']}</p>
             <Space orientation="vertical" size="middle" style={{ width: '100%' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <span>FDR阈值</span>
+                <span>FDR</span>
                 <Select value={fdrCut} onChange={() => setFdrCut} style={{ flex: 1 }}>
                   <Select.Option value={0.01}>0.01</Select.Option>
                   <Select.Option value={0.05}>0.05</Select.Option>
@@ -195,11 +197,11 @@ Vitvi00g00615`
                 </Select>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <span>展示条数</span>
+                <span>{t['numbers']}</span>
                 <Select value={topLimit} onChange={() => setTopLimit} style={{ flex: 1 }}>
                   <Select.Option value={20}>Top20</Select.Option>
                   <Select.Option value={50}>Top50</Select.Option>
-                  <Select.Option value={9999}>全部</Select.Option>
+                  <Select.Option value={9999}>{t['all']}</Select.Option>
                 </Select>
               </div>
               <Button
@@ -209,7 +211,8 @@ Vitvi00g00615`
                 loading={loading}
                 onClick={runEnrich}
               >
-                开始富集分析
+                {t['go_start']}
+                {/*开始富集分析*/}
               </Button>
             </Space>
           </div>
@@ -220,8 +223,8 @@ Vitvi00g00615`
         <div style={{ marginTop: 24 }}>
           <Card
             tabList={[
-              { key: 'bubble', tab: '富集气泡图' },
-              { key: 'bar', tab: '通路基因柱状图' }
+              { key: 'bubble', tab: t['bubble'] },
+              { key: 'bar', tab: t['gene_bar_graph'] }
             ]}
             activeTabKey={activeTab}
             onTabChange={setActiveTab}
@@ -235,8 +238,8 @@ Vitvi00g00615`
 
           <div>
             <div className={'item-title '}>
-              富集结果（共${tableData.length}条显著通路）
-              <Button icon={<DownloadOutlined />} onClick={exportCSV} type="primary">导出CSV</Button>
+              {t['go_result']}（{tableData.length}）
+              <Button icon={<DownloadOutlined />} onClick={exportCSV} type="primary">{t['Export']}CSV</Button>
             </div>
             <Table
               columns={tableColumns}

@@ -18,7 +18,7 @@ const { Content } = Layout;
  */
 const Harmonization = () =>
 {
-  const t = useI18n();
+const { t } = useI18n();
   const { token: { colorBorder, borderRadiusLG }, } = theme.useToken();
   const [data, setData] = useState([]);
   const [total, setTotal] = useState(0);

@@ -1,7 +1,6 @@
-import { useAntdLocale } from '@/hooks/useAntdLocale';
-import { locales } from '@/locales';
+import { useContext } from 'react';
+import { I18nContext } from '@/context/I18nContext';
 
 export function useI18n() {
-  const { locale } = useAntdLocale();
-  return locales[locale || 'zh-CN'];
+  return useContext(I18nContext);
 }
