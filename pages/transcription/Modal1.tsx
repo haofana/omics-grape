@@ -54,50 +54,50 @@ const { t } = useI18n();
   const tranItems = [
     {
       key: 'fruitDevelopment',
-      label: t.fruitDevelopment,
-      description: t.fruitDevelopment_des,
+      label: t('fruitDevelopment'),
+      description: t('fruitDevelopment_des'),
       img: img1
     },
     {
       key: 'fruitAroma',
-      label: t.fruitAroma,
-      description: t.fruitAroma_des,
+      label: t('fruitAroma'),
+      description: t('fruitAroma_des'),
       img: img2
     },
     {
       key: 'fruitAstringent',
-      label: t.fruitAstringent,
-      description: t.fruitAstringent_des,
+      label: t('fruitAstringent'),
+      description: t('fruitAstringent_des'),
       table: true,
       img: img3
     },
     {
       key: 'fruitFirmness1',
-      label: t.fruit_firmness + '-' + t.fruitFirmness1,
-      description: t.fruitFirmness1_des,
+      label: t('fruit_firmness') + '-' + t('fruitFirmness1'),
+      description: t('fruitFirmness1_des'),
       img: img4
     },
     {
       key: 'fruitFirmness2',
-      label: t.fruit_firmness + '-' + t.fruitFirmness2,
-      description: t.fruitFirmness2_des,
+      label: t('fruit_firmness') + '-' + t('fruitFirmness2'),
+      description: t('fruitFirmness2_des'),
     },
     {
       key: 'fruitMetabolism',
-      label: t.fruitMetabolism,
-      description: t.fruitMetabolism_des,
+      label: t('fruitMetabolism'),
+      description: t('fruitMetabolism_des'),
       img: img5
     },
     {
       key: 'fruitShape1',
-      label: t.fruitShape + '-' + t.fruitShape1,
-      description: t.fruitShape1_des,
+      label: t('fruitShape') + '-' + t('fruitShape1'),
+      description: t('fruitShape1_des'),
       img: img6
     },
     {
       key: 'fruitShape2',
-      label: t.fruitShape + '-' + t.fruitShape2,
-      description: t.fruitShape2_des,
+      label: t('fruitShape') + '-' + t('fruitShape2'),
+      description: t('fruitShape2_des'),
       img: img7
     }]
   const localItem= tranItems.find(item => item.key === activeKey);

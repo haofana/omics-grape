@@ -22,7 +22,7 @@ const Genome = () =>
 const { t } = useI18n();
   const columns: TableProps<DataType>['columns'] = [
     {
-      title: t.species,
+      title: t('species'),
       dataIndex: 'Species',
       key: 'Species',
     },
@@ -59,22 +59,22 @@ const { t } = useI18n();
   ];
   const dataSource: DataType[] = [
     {
-      Species: t.riparia,
+      Species: t('riparia'),
       key: 'Riverbank',
       filename: 'VITVri588271_v1.0'
     },
     {
-      Species: t.labrusca,
+      Species: t('labrusca'),
       key: 'America',
       filename: 'VITVlaGREM4_v1.0'
     },
     {
-      Species: t.rupestris,
+      Species: t('rupestris'),
       key: 'Sandy',
       filename: 'VITVrpB38_v1.0'
     },
     {
-      Species: t.rotundifolia,
+      Species: t('rotundifolia'),
       key: 'Round',
       filename: 'VITMroTrayshed_v2.0'
     }
@@ -112,12 +112,12 @@ const { t } = useI18n();
   ];
   const dataSource2: DataType[] = [
     {
-      Species: t['12X'],
+      Species: t('12X'),
       key: '2022',
       filename: 'Vitis_vinifera.12X'
     },
     {
-      Species: t['PN_T2T'],
+      Species: t('PN_T2T'),
       key: '2023',
       filename: 'Vitis_vinifera.PN40024.v4'
     },
@@ -125,7 +125,7 @@ const { t } = useI18n();
   return (
     <Content style={{ padding: '16px 48px', backgroundColor: colorBorder, minHeight: 'calc(100vh - 64px)' }}>
       <div className={'item-title '}>
-        {t.geneGroup}
+        {t('geneGroup')}
       </div>
       <Table
         // title={() => '葡萄属基因组'}
@@ -136,7 +136,7 @@ const { t } = useI18n();
         pagination={false}
       />
       <div className={'item-title '}>
-        {t.cultivated}
+        {t('cultivated')}
       </div>
       <Table
         // title={() => '基因组序列'}

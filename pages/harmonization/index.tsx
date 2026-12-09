@@ -34,25 +34,25 @@ const { t } = useI18n();
   const items = [
     {
       key: 'harmonization',
-      label: t.harmonization
+      label: t('harmonization')
     }]
   const onChange = (key: string) => {
     setActiveKey(key)
     setPage(1)
   }
   const organColumns = [
-    { title: t.qseqid, dataIndex: 'qseqid', key: 'qseqid' },
-    { title: t.sseqid, dataIndex: 'sseqid', key: 'sseqid' },
-    { title: t.pident, dataIndex: 'pident', key: 'pident' },
-    { title: t.length, dataIndex: 'length', key: 'length' },
-    { title: t.mismatch, dataIndex: 'mismatch', key: 'mismatch' },
-    { title: t.gapopen, dataIndex: 'gapopen', key: 'gapopen' },
-    { title: t.qstart, dataIndex: 'qstart', key: 'qstart' },
-    { title: t.qend, dataIndex: 'qend', key: 'qend' },
-    { title: t.sstart, dataIndex: 'sstart', key: 'sstart' },
-    { title: t.send, dataIndex: 'send', key: 'send' },
-    { title: t.evalue, dataIndex: 'evalue', key: 'evalue' },
-    { title: t.bitscore, dataIndex: 'bitscore', key: 'bitscore' },
+    { title: t('qseqid'), dataIndex: 'qseqid', key: 'qseqid' },
+    { title: t('sseqid'), dataIndex: 'sseqid', key: 'sseqid' },
+    { title: t('pident'), dataIndex: 'pident', key: 'pident' },
+    { title: t('length'), dataIndex: 'length', key: 'length' },
+    { title: t('mismatch'), dataIndex: 'mismatch', key: 'mismatch' },
+    { title: t('gapopen'), dataIndex: 'gapopen', key: 'gapopen' },
+    { title: t('qstart'), dataIndex: 'qstart', key: 'qstart' },
+    { title: t('qend'), dataIndex: 'qend', key: 'qend' },
+    { title: t('sstart'), dataIndex: 'sstart', key: 'sstart' },
+    { title: t('send'), dataIndex: 'send', key: 'send' },
+    { title: t('evalue'), dataIndex: 'evalue', key: 'evalue' },
+    { title: t('bitscore'), dataIndex: 'bitscore', key: 'bitscore' },
   ];
   useEffect(() => {
     const fetchGrapeData = async () => {
@@ -110,13 +110,13 @@ const { t } = useI18n();
           autoComplete="off"
         >
           <Form.Item<FieldType>
-            label={t.qseqid}
+            label={t('qseqid')}
             name="qseqid"
           >
             <Input style={{ width: 200 }} allowClear={true} />
           </Form.Item>
           <Form.Item<FieldType>
-            label={t.sseqid}
+            label={t('sseqid')}
             name="sseqid"
           >
             <Input style={{ width: 200 }} allowClear={true} />
@@ -124,10 +124,10 @@ const { t } = useI18n();
 
           <Form.Item label={null}>
             <Button type="primary" htmlType="submit">
-              {t.query}
+              {t('query')}
             </Button>
             <Button style={{ marginLeft: 20 }} htmlType="button" type="primary" onClick={onReset}>
-              {t.reset}
+              {t('reset')}
             </Button>
           </Form.Item>
         </Form>

@@ -32,7 +32,11 @@ const HeaderMenu = () =>
   const menuItems = mapMenuToItems(menuTree, isEn);
 
   const goto = (url) => {
-    router.push(url, { scroll: false })
+    if (url.startsWith('http')) {
+      window.open(url, '_blank');
+    } else {
+      router.push(url, undefined, { scroll: false });
+    }
   }
   const changeLanguage = () => {
     if (locale === 'zh') {

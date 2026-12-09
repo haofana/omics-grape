@@ -53,8 +53,6 @@ const Page = () => {
       setParams({ gene_names: Id });
       setActiveKey(table);
       form.setFieldsValue({ gene_names: Id })
-    } else {
-      setActiveKey(type)
     }
   }, [Id, table, type]);
   useEffect(() => {
@@ -74,6 +72,11 @@ const Page = () => {
       }
     }
   }, [menuList, pathname, t]);
+  useEffect(() => {
+    if (children.length > 0) {
+      setActiveKey(children[0].key);
+    }
+  }, [children]);
 
   useEffect(() => {
     const fetchGrapeData = async () => {

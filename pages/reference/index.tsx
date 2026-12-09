@@ -16,12 +16,12 @@ const Reference = () =>
 const { t } = useI18n();
   const columns: TableProps<DataType>['columns'] = [
     {
-      title: t.reference,
+      title: t('reference'),
       dataIndex: 'reference',
       render: (text, record) => <a href={`/reference/${record.url}.pdf`} target="_blank" >{text}</a>,
     },
     {
-      title: t.download,
+      title: t('download'),
       dataIndex: 'url',
       render: (text, record) => <a href={`/reference/${record.url}.pdf`} download>PDF</a>,
     },
@@ -111,7 +111,7 @@ const { t } = useI18n();
   return (
     <Content style={{ padding: '16px 48px', backgroundColor: colorBorder, minHeight: 'calc(100vh - 64px)' }}>
       <div className={'item-title '}>
-        {t.reference}
+        {t('reference')}
       </div>
       <Table
         // title={() => '葡萄属基因组'}

@@ -32,27 +32,27 @@ const { t } = useI18n();
 
   const columns = [
     {
-      title: t.group,
+      title: t('group'),
       dataIndex: 'group',
       key: 'group',
       width: 100,
     },
     {
-      title: t.method,
+      title: t('method'),
       dataIndex: 'treatment',
       key: 'treatment',
     },
   ];
   return (
     <Modal
-      title={t.mTitle2}
+      title={t('mTitle2')}
       open={open}
       onCancel={onCancel}
       footer={null}
       width={'60vw'}
     >
       <p style={{ marginBottom: 16, color: '#666' }}>
-        {t.mContent2}
+        {t('mContent2')}
         {/*对5年生‘茉莉香’（mlx）、‘丛林玫瑰’（clmg）和‘葡之梦’（pzm）葡萄硬核期果实，采用外源植物生长调节剂处理。*/}
       </p>
       <Table

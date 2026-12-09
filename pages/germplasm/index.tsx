@@ -41,29 +41,29 @@ const Germplasm = () =>
     //   key: 'id',
     // },
     {
-      title: t.variety,
+      title: t('variety'),
       dataIndex: 'variety',
       key: 'variety',
     },
     {
-      title: t.feature,
+      title: t('feature'),
       dataIndex: 'feature',
       key: 'feature',
       width: 800,
     },
     {
-      title: t.stage,
+      title: t('stage'),
       dataIndex: 'stage',
       key: 'stage',
 
     },
     {
-      title: t.type,
+      title: t('type'),
       dataIndex: 'type',
       key: 'type',
     },
     {
-      title: t.unit,
+      title: t('unit'),
       dataIndex: 'unit',
       key: 'unit',
     },
@@ -111,7 +111,7 @@ const Germplasm = () =>
   return (
     <Content style={{ padding: '16px 48px', backgroundColor: colorBorder, minHeight: 'calc(100vh - 64px)', fontSize: '14px' }}>
       <div className={'item-title '}>
-        {t.germplasm}
+        {t('germplasm')}
       </div>
       <div>
         <Form
@@ -125,14 +125,14 @@ const Germplasm = () =>
           autoComplete="off"
         >
           <Form.Item<FieldType>
-            label={t.variety}
+            label={t('variety')}
             name="variety"
             rules={[{ message: 'Please input your username!' }]}
           >
             <Input style={{ width: 200 }} allowClear={true} />
           </Form.Item>
           <Form.Item<FieldType>
-            label={t.stage}
+            label={t('stage')}
             name="stage"
             rules={[{ message: 'Please input your username!' }]}
           >
@@ -143,7 +143,7 @@ const Germplasm = () =>
             />
           </Form.Item>
           <Form.Item<FieldType>
-            label={t.type}
+            label={t('type')}
             name="type"
             rules={[{ message: 'Please input your username!' }]}
           >
@@ -155,10 +155,10 @@ const Germplasm = () =>
           </Form.Item>
           <Form.Item label={null}>
             <Button type="primary" htmlType="submit">
-              {t.query}
+              {t('query')}
             </Button>
             <Button style={{ marginLeft: 20 }} htmlType="button" type="primary" onClick={onReset}>
-              {t.reset}
+              {t('reset')}
             </Button>
           </Form.Item>
         </Form>
